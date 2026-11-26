@@ -6,7 +6,7 @@ import { handleBackground } from '../layoutHelper'
 const props = defineProps({
   background: {
     // Use a local color by default so covers work offline.
-    default: '#25382c',
+    default: '#ffffff',
   },
 })
 

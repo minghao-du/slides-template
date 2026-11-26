@@ -91,7 +91,7 @@ From the repository root, run `npm ci`, `npm run dev`, then `npm run build` and 
 
 On the reference Mac, export with `npm run export --workspace @minghao/slides-example`. The example includes `playwright-chromium` as a development dependency. Install its browser with `npx playwright install chromium` if it is missing. To use an existing Chrome installation instead, append `-- --executable-path "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` to the export command. Inspect the exported PDF for font substitution, title wrapping, edge alignment, and overlap. Runtime rendering and building use local assets; installing dependencies or Chromium for the first time requires network access.
 
-The cover uses a solid green background by default. Override `background` with a color or a local asset path. Place presentation-specific artwork in the presentation project rather than in the theme.
+The cover uses a solid white background by default. Override `background` with a color or a local asset path. Place presentation-specific artwork in the presentation project rather than in the theme.
 
 ## Attribution and License
 

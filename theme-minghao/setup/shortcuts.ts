@@ -1,8 +1,11 @@
 import { defineShortcutsSetup } from '@slidev/types'
+import { useFullscreenZoom } from './fullscreenZoom'
 
 let registered = false
 
 export default defineShortcutsSetup((nav, base) => {
+  useFullscreenZoom()
+
   // Register a raw keydown listener to toggle drawing with 'P'.
   // This bypasses Slidev's `enabled` guard which blocks shortcuts
   // when a <button> in DrawingControls has focus (isOnFocus = true).

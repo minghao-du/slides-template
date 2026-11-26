@@ -2,7 +2,6 @@
 theme: ../../theme-minghao
 layout: cover
 colorSchema: light
-background: /assets/landscape.svg
 themeConfig:
   primary: '#1e3a5f'
 ---
