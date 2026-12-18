@@ -27,9 +27,8 @@ export default defineComponent({
     return () => {
       const nodes = contentNodes(slots.default?.() ?? [])
       const title = nodes[0]?.type === 'h1' ? nodes.shift() : undefined
-      const subtitle = title && nodes[0]?.type === 'p'
       const body = h('div', {
-        class: ['minghao-content-body', { 'minghao-has-subtitle': subtitle }],
+        class: ['minghao-content-body'],
         tabindex: isPrintMode.value ? undefined : 0,
         role: isPrintMode.value ? undefined : 'region',
         'aria-label': isPrintMode.value ? undefined : 'Slide content',

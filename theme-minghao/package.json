@@ -15,6 +15,7 @@
   },
   "slidev": {
     "defaults": {
+      "selectable": true,
       "fonts": {
         "mono": "PT Mono",
         "sans": "Helvetica, Arial, \"Minghao STKaiti\", STKaiti, \"Kaiti SC\", KaiTi, \"\u6977\u4f53\"",

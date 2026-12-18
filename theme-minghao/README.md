@@ -20,6 +20,12 @@ themeConfig:
 
 Requires Slidev 53 or later and Node.js 22.18+ (22.x) or 24.11+. Layouts include `cover`, `intro`, `section`, `statement`, `fact`, and `quote`, alongside Slidev's built-in layouts.
 
+## Text Selection
+
+In the browser, drag across slide text and press `Cmd+C` on macOS or `Ctrl+C` on Windows and Linux to copy it. When drawing mode is active, dragging draws a stroke. When zoomed in on a full-screen slide, dragging pans the slide.
+
+To disable text selection for a presentation, set `selectable: false` at the top level of its opening frontmatter. Restart the development server or rebuild the static site after updating the theme.
+
 ## Drawing Shortcut
 
 Press `P` to toggle drawing mode in any presentation using this theme. Press `Esc` to exit drawing mode. Existing strokes remain visible when drawing mode is closed. The theme preserves Slidev's default shortcuts and disables key repeat for this toggle.
@@ -44,7 +50,7 @@ The unmodified font and provenance notes are stored in [`fonts/stkaiti/`](./font
 
 ## Content Titles
 
-`default`, `image-left`, and `image-right` share an automatic full-width title band. Only an opening, top-level Markdown `#` heading is a page title. A page without that heading has no band; later or nested headings stay in the body. Use `##` for body headings. A paragraph immediately after the title is treated as a subtitle below the band.
+`default`, `image-left`, and `image-right` share an automatic full-width title band. Only an opening, top-level Markdown `#` heading is a page title. A page without that heading has no band; later or nested headings stay in the body. Use `##` for body headings. Paragraphs immediately after the title render as normal body text in content layouts, while `cover`, `intro`, `fact`, and `quote` keep their subtitle or attribution styling.
 
 Titles wrap naturally without shrinking. Two lines are supported; shorten titles that need three or more lines. Longer titles move the band and body down, reducing space for content. Image layouts place the full-width title above both columns; the image starts below the band. The `image` and `backgroundSize` options remain available.
 
@@ -79,6 +85,29 @@ The content gap supports signed values. Positive values add padding above the bo
 
 The example uses `colorSchema: light`. The current design is validated in light mode; dark mode color adaptation is outside this version's scope.
 
+## Page Numbers
+
+Slide numbers render in the bottom-right corner across live slides and PDF exports via [`slide-top.vue`](./slide-top.vue). The `cover` layout hides the page number by default; all other layouts display Slidev's current slide number (`$page`).
+
+Override visibility on any slide using its frontmatter:
+
+```yaml
+---
+pageNumber: false
+---
+```
+
+Override these CSS variables in a deck's `style.css` to adjust the page number appearance:
+
+```css
+:root {
+  --slidev-theme-page-number-color: rgba(15, 23, 42, 0.45);
+  --slidev-theme-page-number-size: 0.75rem;
+  --slidev-theme-page-number-bottom: 1.25rem;
+  --slidev-theme-page-number-right: var(--slidev-theme-content-padding-x);
+}
+```
+
 ## Overflow Scrolling
 
 All theme layouts allow vertical scrolling when the body exceeds the available height in browser previews and presentations. The opening top-level title stays fixed. On image layouts, only the text column scrolls; the image stays in place. Slides without an opening title scroll their entire body. Short slides keep their layout and do not show a scrollbar.
@@ -87,7 +116,7 @@ Use the mouse wheel or trackpad over the body to scroll. Print and Slidev PDF ex
 
 ## Validation and PDF Export
 
-From the repository root, run `npm ci`, `npm run dev`, then `npm run build` and `npm run preview`. The showcase covers mixed Chinese and English, tables, code, two-line titles, subtitles, image layouts, missing titles, multiple headings, the band opt-out, and special layouts.
+From the repository root, run `npm ci`, `npm run dev`, then `npm run build` and `npm run preview`. The showcase covers mixed Chinese and English, tables, code, two-line titles, image layouts, missing titles, multiple headings, the band opt-out, page numbers, and special layouts.
 
 On the reference Mac, export with `npm run export --workspace @minghao/slides-example`. The example includes `playwright-chromium` as a development dependency. Install its browser with `npx playwright install chromium` if it is missing. To use an existing Chrome installation instead, append `-- --executable-path "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` to the export command. Inspect the exported PDF for font substitution, title wrapping, edge alignment, and overlap. Runtime rendering and building use local assets; installing dependencies or Chromium for the first time requires network access.
 

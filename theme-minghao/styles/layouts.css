@@ -7,10 +7,6 @@
     color: var(--slidev-theme-primary);
   }
 
-  h1 + p {
-    @apply -mt-2 opacity-50 mb-4;
-  }
-
   p + h2, ul + h2, table + h2 {
     @apply mt-10;
   }
@@ -41,6 +37,12 @@
 
   h6:not(.opacity-100) {
     @apply opacity-40;
+  }
+}
+
+.slidev-layout:is(.cover, .intro, .fact, .quote) {
+  h1 + p {
+    @apply -mt-2 opacity-50 mb-4;
   }
 }
 
@@ -96,6 +98,10 @@
   --slidev-theme-content-padding-x: 3.5rem;
   --slidev-theme-content-padding-y: 2.5rem;
   --slidev-theme-title-padding-top: 29px;
+  --slidev-theme-page-number-color: rgba(15, 23, 42, 0.45);
+  --slidev-theme-page-number-size: 0.75rem;
+  --slidev-theme-page-number-bottom: 1.25rem;
+  --slidev-theme-page-number-right: var(--slidev-theme-content-padding-x);
 }
 
 .slidev-layout.minghao-content {
@@ -147,13 +153,21 @@
   margin-top: 0;
 }
 
-.minghao-has-subtitle > p:first-child {
-  opacity: 0.5;
-  margin-bottom: 1rem;
-}
-
 .minghao-content-image {
   min-height: 0;
+}
+
+.minghao-page-number {
+  position: absolute;
+  right: var(--slidev-theme-page-number-right);
+  bottom: var(--slidev-theme-page-number-bottom);
+  z-index: 1;
+  color: var(--slidev-theme-page-number-color);
+  font-size: var(--slidev-theme-page-number-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* Export mode omits these classes; print media also keeps the original flow. */
@@ -192,11 +206,15 @@
     display: flow-root;
   }
 
-  .minghao-scroll-title:has(+ .minghao-scroll-subtitle) > h1 {
+  .minghao-scroll-body > :first-child {
+    margin-top: 0;
+  }
+
+  .slidev-layout:is(.cover, .intro, .fact, .quote) .minghao-scroll-title:has(+ .minghao-scroll-subtitle) > h1 {
     margin-bottom: 0.5rem;
   }
 
-  .slidev-layout .minghao-scroll-subtitle > p:first-child {
+  .slidev-layout:is(.cover, .intro, .fact, .quote) .minghao-scroll-subtitle > p:first-child {
     margin-top: 0;
     opacity: 0.5;
     margin-bottom: 1rem;

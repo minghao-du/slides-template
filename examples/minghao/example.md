@@ -14,8 +14,6 @@ A personal slide design reference
 
 # Slide Title
 
-Slide Subtitle
-
 * Slide bullet text
   * Slide bullet text
   * Slide bullet text
@@ -117,8 +115,6 @@ const label = 'Evolution 演化'
 ---
 
 # Macroevolutionary Models and Comparative Methods 宏观演化模型与比较方法
-
-A two-line heading with a subtitle
 
 - The title keeps its font size and moves the band downward.
 - The body follows the title instead of using a fixed vertical position.
