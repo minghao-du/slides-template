@@ -32,6 +32,12 @@ Press `P` to toggle drawing mode in any presentation using this theme. Press `Es
 
 The shortcut is defined in [`setup/shortcuts.ts`](./setup/shortcuts.ts). Restart the development server after adding the setup file, or rebuild a static preview to include it.
 
+## External Links
+
+Links inside slide content and speaker notes open in a new browser tab (`target="_blank"`) with `rel="noopener noreferrer"` by default, keeping the active presentation tab in place. This covers Markdown external URLs, raw HTML `<a href="...">` tags, and non-slide static asset paths (such as `/assets/landscape.svg`).
+
+In-deck slide navigation (page numbers like `/1` or `routeAlias` paths), `#` fragment anchors, `mailto:`/`tel:` protocols, `download` links, and links with an explicit `target` attribute retain their original behavior. Slidev's built-in controls and chrome are left unchanged. The behavior is configured in [`setup/main.ts`](./setup/main.ts) and [`setup/externalLinks.ts`](./setup/externalLinks.ts).
+
 ## Inline Highlights
 
 The theme provides built-in inline highlight components for emphasizing text in slide contents:

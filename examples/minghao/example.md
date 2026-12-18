@@ -90,7 +90,11 @@ class: "text-center"
 
 # Learn More
 
-[Documentations](https://sli.dev) / [GitHub Repo](https://github.com/slidevjs/slidev)
+[Documentations](https://sli.dev) / [GitHub Repo](https://github.com/slidevjs/slidev) / <a href="https://sli.dev/guide/">HTML Link</a> / [Local Asset](/assets/landscape.svg)
+
+<!--
+Presenter note link check: <a href="https://sli.dev">Note HTML Link</a> / <a href="/assets/landscape.svg">Note Asset</a> / <a href="/1">Slide 1</a>
+-->
 
 ---
 
