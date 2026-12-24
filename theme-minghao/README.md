@@ -20,6 +20,17 @@ themeConfig:
 
 Requires Slidev 53 or later and Node.js 22.18+ (22.x) or 24.11+. Layouts include `cover`, `intro`, `section`, `statement`, `fact`, and `quote`, alongside Slidev's built-in layouts.
 
+## Standalone HTML
+
+The theme includes the `minghao-html` command for Slidev 53 projects. Run it from your project after installing the theme and `@slidev/cli`.
+
+```sh
+npx minghao-html slides.md
+pnpm exec minghao-html "talks/meeting.md" "exports/meeting.html"
+```
+
+Open the resulting HTML file directly in a browser. Speaker notes and the proprietary STKaiti font are excluded by default. Use `--with-notes` to include notes or `--embed-fonts` to include STKaiti when you have appropriate rights. Keep media under `public/` and use literal asset paths for offline playback. Run `npx minghao-html --help` for usage.
+
 ## Text Selection
 
 In the browser, drag across slide text and press `Cmd+C` on macOS or `Ctrl+C` on Windows and Linux to copy it. When drawing mode is active, dragging draws a stroke. When zoomed in on a full-screen slide, dragging pans the slide.

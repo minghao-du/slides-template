@@ -96,4 +96,5 @@ ISSUE-*.md
 # Slidev dependencies and generated offline previews
 node_modules/
 /examples/*/preview/
+/examples/minghao/example.html
 .slidev/

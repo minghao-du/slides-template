@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-To build and view the saved preview:
+To save a single file, run `npm run html -- examples/minghao/example.md` from the repository root. Open `example.html` directly in a browser. See the [export options](../../README.md#save-a-standalone-html-file) for fonts and speaker notes.
+
+To build and serve the static website preview:
 
 ```sh
 npm run build

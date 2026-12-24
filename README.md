@@ -9,7 +9,33 @@ Minghao's personal Slidev theme and layout reference. Reusable design lives in t
 - [`examples/minghao/public/assets/`](./examples/minghao/public/assets/): Local example artwork, copied into the preview during a build.
 - `examples/minghao/preview/`: Generated HTML, JavaScript, CSS, images, and fonts. Ignored by Git.
 
-## View the Example Offline
+## Save a Standalone HTML File
+
+Use Node.js 22.18+ (22.x) or 24.11+. From this checkout, run `npm ci` once, then pass the path to a trusted Slidev deck.
+
+```sh
+npm run html -- examples/minghao/example.md
+npm run html -- "/path/to/my talk/slides.md" ~/Desktop/talk.html
+```
+
+The first command writes `examples/minghao/example.html`. Double-click the file in a modern browser or share it on its own. The second command sets a custom output path. Run these commands from the repository root so relative paths resolve there. The exporter creates missing output directories and replaces only files it generated.
+
+For a separate Slidev project with the theme installed, use either command from that project.
+
+```sh
+npx minghao-html slides.md
+pnpm exec minghao-html slides.md
+```
+
+The CLI defaults to `slides.md` and writes a sibling `.html` file. It uses the project's Slidev installation when available. A checkout can also export an external deck with `theme: minghao` using its own dependencies. Install any custom add-ons and project dependencies first. Like a regular Slidev build, exporting runs project code.
+
+- Speaker notes are omitted by default. Add `--with-notes` to include them. Anyone with the file can read them.
+- PT Mono is embedded. Chinese text uses system fonts by default. Add `--embed-fonts` only if you have permission to embed and share [STKaiti](./theme-minghao/fonts/stkaiti/README.md).
+- Keep media local. Use Vite imports or literal paths such as `/assets/photo.png` for files under the deck's `public/` directory. Linked public files become downloads. Web links remain clickable. The exporter warns about detected remote media and leaves those URLs online. Dynamically constructed URLs and features that require a server may still need a connection.
+
+Run `npm run html -- --help` for options. Run `npm run test:html` to test offline playback with Playwright Chromium or installed Google Chrome. Set `CHROMIUM_PATH` to use an existing Chromium executable.
+
+## Serve the Example as a Static Website
 
 Requires Node.js 22.18+ (22.x) or 24.11+ and npm. Run these commands from the repository root:
 
